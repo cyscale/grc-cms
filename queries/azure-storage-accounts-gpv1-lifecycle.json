@@ -1,0 +1,5 @@
+{
+  "name": "Azure Storage Accounts running GPv1",
+  "slug": "azure-storage-accounts-gpv1-lifecycle",
+  "query": "{\n  storageAccounts(where: { kind: { eq: \"Storage\" } }) {\n    ...AssetFragment\n    kind\n  }\n}"
+}

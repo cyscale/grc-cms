@@ -1,0 +1,58 @@
+{
+  "body": "### Why this matters\n\nAzure general-purpose v1 (GPv1) storage accounts are being retired. Microsoft will block the creation of new GPv1 accounts on September 1, 2026, and will retire existing GPv1 storage accounts on October 13, 2026. Existing GPv1 accounts that are left in place may be migrated automatically and can incur higher billing costs.\n\n### What this control checks\n\nThis control finds Azure storage accounts whose kind is `Storage`, which corresponds to GPv1. The recommended target is GPv2 (`StorageV2`).\n\n### Operational note\n\nTreat the migration as a platform change rather than a simple portal toggle. Review application compatibility, blob access patterns, lifecycle rules, replication settings, diagnostics, and any workflows that depend on GPv1-specific behavior before migrating production storage accounts. The lifecycle date for this check is `2026-10-13`.",
+  "name": "Ensure Azure GPv1 storage accounts are migrated to GPv2",
+  "description": "Azure storage accounts running GPv1 lifecycle version",
+  "slug": "azure-storage-accounts-gpv1-lifecycle",
+  "isInsight": false,
+  "alertForSecondaryOnly": false,
+  "isTimedControl": true,
+  "timedControlDueDate": "2026-10-13",
+  "timedControlCategory": "service-retirement",
+  "timedControlDeadlineType": "provider-enforced",
+  "timedControlNotificationWindowsDays": [
+    180,
+    90,
+    30,
+    7
+  ],
+  "timedControlSourceURL": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-upgrade?tabs=azure-portal",
+  "timedControlSummary": "Azure GPv1 storage accounts should be migrated to GPv2 before Microsoft retires GPv1.",
+  "timedControlDisruptionRisk": "Late GPv1 migrations can trigger blocked account creation, automatic provider migration, and potentially higher billing costs.",
+  "rules": [
+    {
+      "cloudProviders": [
+        "azure"
+      ],
+      "comparator": "eq",
+      "expectedResult": "[]",
+      "subjects": [
+        "StorageAccount"
+      ],
+      "query": "azure-storage-accounts-gpv1-lifecycle",
+      "isManual": false
+    }
+  ],
+  "remediationDescription": "## Azure remediation\n\n> **Fleet-level storage migration (recommended):** migrate GPv1 storage accounts by application or subscription so teams can validate access patterns, replication, diagnostics, lifecycle rules, and client compatibility once.\n\n### Azure portal\n\n1. Open the affected storage account.\n2. Confirm the account kind is `Storage`.\n3. Use the storage account upgrade flow to migrate the account to `StorageV2`.\n4. Validate applications, Azure Files, blob access, and monitoring after the migration.\n\n### Azure CLI\n\nInspect the current account kind:\n\n```bash\naz storage account show \\\n  --resource-group <resource-group> \\\n  --name <storage-account-name> \\\n  --query '{name:name,kind:kind,sku:sku.name,location:location}'\n```\n\nUpgrade the storage account to GPv2:\n\n```bash\naz storage account upgrade \\\n  --resource-group <resource-group> \\\n  --name <storage-account-name>\n```\n\n### Operational notes\n\n- New GPv1 accounts will be blocked starting September 1, 2026.\n- GPv1 accounts that are not migrated before October 13, 2026 may be automatically migrated by Microsoft.\n- Azure Databricks managed storage accounts are handled separately by Microsoft; do not attempt manual migration for those accounts.\n\n### References\n\n- https://learn.microsoft.com/en-us/azure/storage/common/storage-account-upgrade?tabs=azure-portal\n- https://learn.microsoft.com/en-us/azure/storage/common/general-purpose-version-1-account-migration-frequently-asked-questions",
+  "isEnabled": true,
+  "severity": 3,
+  "timedControlRules": [
+    {
+      "key": "azure-storage-account-gpv1",
+      "matchField": "kind",
+      "matchValue": "Storage",
+      "observedField": "kind",
+      "dueDate": "2026-10-13",
+      "deadlineType": "provider-enforced",
+      "sourceURL": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-upgrade?tabs=azure-portal",
+      "summary": "Azure GPv1 storage accounts should be migrated to GPv2 before Microsoft retires GPv1.",
+      "disruptionRisk": "Late GPv1 migrations can trigger blocked account creation, automatic provider migration, and potentially higher billing costs.",
+      "recommendedTarget": "Upgrade the storage account to GPv2 (StorageV2).",
+      "notificationWindowsDays": [
+        180,
+        90,
+        30,
+        7
+      ]
+    }
+  ]
+}
