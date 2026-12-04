@@ -21,7 +21,7 @@
   "replacementFor": [
     "azure-1-3-0-iam-11"
   ],
-  "remediationDescription": "### From Azure Portal\n\n1. Open [Users | User Settings](https://portal.azure.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/~/UserSettings).\n2. Set  `Users can register applications`  to  `No`.\n\n### From Powershell\n\n```bash\n$param = @{ AllowedToCreateApps = \"$false\" }\nUpdate-MgPolicyAuthorizationPolicy -DefaultUserRolePermissions $param\n```",
+  "remediationDescription": "## Remediation and verification\n\nThis control checks whether ordinary users may register application objects in the Microsoft Entra tenant. Set **Users can register applications** to **No**; confirm application creation remains available to the approved administrators/service principals through the intended process.\n\n**Microsoft Graph PowerShell** (requires the appropriate policy read/write permission):\n\n```powershell\nConnect-MgGraph -Scopes \"Policy.ReadWrite.Authorization\"\n$permissions = @{ AllowedToCreateApps = $false }\nUpdate-MgPolicyAuthorizationPolicy -DefaultUserRolePermissions $permissions\n(Get-MgPolicyAuthorizationPolicy).DefaultUserRolePermissions.AllowedToCreateApps\n```\n\nExpected verification output is `False`. The graph assessment closes after the tenant policy collection reflects `AllowedToCreateApps=false`. See [Microsoft Graph authorization policy](https://learn.microsoft.com/en-us/graph/api/authorizationpolicy-update?view=graph-rest-1.0).",
   "isEnabled": true,
   "severity": 1,
   "description": "'Users Can Register Applications' Is Set to 'No'"

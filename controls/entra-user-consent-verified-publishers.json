@@ -20,7 +20,7 @@
   "replacementFor": [
     "azure-1-3-0-iam-10"
   ],
-  "remediationDescription": "1. Open [Enterprise Applications | Consent and permissions | User consent settings](https://portal.azure.com/#view/Microsoft_AAD_IAM/ConsentPoliciesMenuBlade/~/UserSettings).\n2. Ensure `User consent for applications` is set to `Allow user consent for apps from verified publishers, for selected permissions`.",
+  "remediationDescription": "## Remediation and verification\n\nConfigure user consent so users can consent only to apps from verified publishers and only for low-impact permissions selected by the organization. Review the tenant's consent policy and ensure admin consent workflows cover permissions outside that allowed set.\n\nIn the Entra admin center, open **Enterprise applications → Consent and permissions → User consent settings**, select **Allow user consent for apps from verified publishers, for selected permissions**, and save. Then verify the saved setting in the portal and rerun the tenant collection.\n\nThis is a tenant policy setting; the alert closes when the collected setting equals the exact allowed mode checked by this control. Do not assume that verified publisher status alone makes every permission safe. [Configure user consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent).",
   "isEnabled": true,
   "severity": 1,
   "description": "'User consent for applications' Is Set To 'Allow for Verified Publishers'"

@@ -1,0 +1,45 @@
+{
+  "alertForSecondaryOnly": false,
+  "name": "Migrate Azure Functions from Linux Consumption to Flex Consumption",
+  "description": "Azure Function Apps using the Linux Consumption hosting plan retiring in 2028",
+  "slug": "azure-function-app-linux-consumption-plan-lifecycle",
+  "isInsight": false,
+  "isTimedControl": true,
+  "timedControlDueDate": "2028-09-30",
+  "timedControlCategory": "service-retirement",
+  "timedControlDeadlineType": "provider-enforced",
+  "timedControlNotificationWindowsDays": [
+    180,
+    90,
+    30,
+    7
+  ],
+  "timedControlSourceURL": "https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex",
+  "timedControlSummary": "Migrate Linux Azure Functions Consumption apps to Flex Consumption before Microsoft retires the Linux Consumption plan.",
+  "timedControlDisruptionRisk": "After 30 September 2028, Linux Consumption hosting is retired. Delayed migration can disrupt workloads.",
+  "body": "### Why this matters\n\nMicrosoft will retire the Azure Functions Linux Consumption hosting plan on 30 September 2028. Windows Consumption apps are not affected.\n\n### Assessment availability\n\nThis control is currently disabled. The current FunctionApp GraphQL model and collected asset properties do not expose the hosting-plan SKU and Linux/Windows discriminator required to identify affected apps reliably. Enabling a query based on missing or guessed fields would produce invalid results. Restore automated assessment only after Micrograph collects a normalized hosting-plan SKU plus OS kind and Apollo exposes those fields.\n\n### Migration guidance\n\n1. In Azure Portal, open **App Service plans** and identify plans with pricing tier **Dynamic (Y1:0)** and operating system **Linux**. Confirm the Function Apps attached to each plan.\n2. Run `az functionapp flex-migration list` and resolve reported eligibility issues. Review runtime, region, networking, identity, storage, triggers, monitoring, deployment slots, and deployment automation.\n3. Follow Microsoft\u2019s migration guide to create and configure a new Flex Consumption app. This is a migration to a new app, not an in-place plan change.\n4. Deploy and validate triggers, networking, identity, telemetry, scale behavior, and production event processing before cutover. Keep a rollback plan and retire the old app only after the new app is stable.\n5. Verify the new plan is Flex Consumption (`FC1`) and confirm the old Linux Consumption app is retired. Once automated assessment is supported, the alert should close after sync when the app no longer uses Linux Consumption.",
+  "severity": 3,
+  "rules": [],
+  "remediationDescription": "## Azure Functions migration steps\n\nUse the Azure portal **App Service plans** view to find plans with pricing tier **Dynamic (Y1:0)** and **Operating System: Linux**. Confirm which Function Apps use each plan. Then run:\n\n```bash\naz functionapp flex-migration list\n```\n\nReview eligibility and migrate each app using Microsoft\u2019s plan migration guide. Flex Consumption migration creates a new app; validate application settings, runtime, triggers, storage, networking, identities, monitoring, and deployment workflows before cutover. Test production-like traffic and establish rollback before retiring the old app. Verify the new hosting plan is `FC1`.\n\nThis library entry is disabled for automated assessment until the collector and Apollo model expose reliable hosting plan SKU and OS kind fields. The query cannot be made reliable with current graph data.\n\nReference: https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex",
+  "isEnabled": false,
+  "timedControlRules": [
+    {
+      "key": "azure-function-app-linux-consumption-plan",
+      "matchField": "sku",
+      "matchValue": "Dynamic",
+      "observedField": "sku",
+      "recommendedTarget": "Migrate the Linux Function App to Flex Consumption (FC1) after validating compatibility.",
+      "dueDate": "2028-09-30",
+      "deadlineType": "provider-enforced",
+      "sourceURL": "https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex",
+      "summary": "Migrate Linux Azure Functions Consumption apps to Flex Consumption before retirement.",
+      "disruptionRisk": "The Linux Consumption hosting plan retires on 30 September 2028.",
+      "notificationWindowsDays": [
+        180,
+        90,
+        30,
+        7
+      ]
+    }
+  ]
+}

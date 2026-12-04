@@ -1,0 +1,5 @@
+{
+  "name": "AWS EC2 instances without an IAM instance profile",
+  "slug": "aws-vms-without-instance-profile",
+  "query": "{ vms(where: { cloudProvider: { eq: \"aws\" }, OR: [{ iamInstanceProfileARN: { eq: \"\" } }, { iamInstanceProfileARN: { eq: null } }] }) { ...AssetFragment } }"
+}

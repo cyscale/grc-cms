@@ -89,25 +89,6 @@
       ]
     },
     {
-      "key": "azure-ubuntu-20.04",
-      "matchRegex": {
-        "storageProfileImageReferencePublisher": "(?i).*canonical.*",
-        "storageProfileImageReferenceSku": "(?i).*(20[_-]?04|focal).*"
-      },
-      "observedField": "storageProfileImageReferenceSku",
-      "dueDate": "2025-05-31",
-      "deadlineType": "os-end-of-standard-support",
-      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
-      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
-      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
-      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
-      "notificationWindowsDays": [
-        90,
-        30,
-        7
-      ]
-    },
-    {
       "key": "centos-7",
       "matchRegex": {
         "imageName": "(?i).*centos.*7.*"
@@ -269,9 +250,81 @@
         30,
         7
       ]
+    },
+    {
+      "key": "ubuntu-18.04",
+      "matchRegex": {
+        "osName": "(?i).*ubuntu.*(18[._-]?04|1804|bionic).*"
+      },
+      "observedField": "osName",
+      "dueDate": "2023-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/18-04",
+      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "ubuntu-18.04",
+      "matchRegex": {
+        "osNameEn": "(?i).*ubuntu.*(18[._-]?04|1804|bionic).*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2023-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/18-04",
+      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "ubuntu-20.04",
+      "matchRegex": {
+        "osName": "(?i).*ubuntu.*(20[._-]?04|2004|focal).*"
+      },
+      "observedField": "osName",
+      "dueDate": "2025-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
+      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "ubuntu-20.04",
+      "matchRegex": {
+        "osNameEn": "(?i).*ubuntu.*(20[._-]?04|2004|focal).*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2025-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
+      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
     }
   ],
-  "body": "Compute workloads depend on the operating system lifecycle just as much as they depend on cloud service lifecycle dates. When a VM image or installed OS release reaches end of standard support, end of maintenance, or end of life, the workload may stop receiving security patches and can become incompatible with cloud agents, backup tools, EDR sensors, package repositories, and compliance baselines.\n\nThis control tracks VM and compute instance OS versions that are already unsupported or have a known lifecycle deadline. It uses provider image metadata and the OS-outdated signal where available, then attaches the matched OS lifecycle context to each failed asset.",
+  "body": "Compute workloads depend on the operating system lifecycle just as much as they depend on cloud service lifecycle dates. When a VM's installed OS reaches end of standard support, end of maintenance, or end of life, it may stop receiving security patches and can become incompatible with agents, extensions, package repositories, and compliance baselines.\n\nThis control evaluates the current OS-outdated signal and runtime OS metadata where available. Provider image references describe the source image and may not reflect an in-place operating system upgrade, so they are retained as context rather than used as proof of the installed OS version.",
   "severity": 2,
   "rules": [
     {
@@ -302,6 +355,6 @@
       "isManual": false
     }
   ],
-  "remediationDescription": "## Remediation\n\nUpgrade or replace the affected compute instance with an image whose operating system is still in standard support or covered by an approved extended security maintenance program.\n\n### Recommended rollout\n\n1. Identify the OS lifecycle context on each failed asset and group assets by OS family and version.\n2. Confirm whether the workload is covered by an extended security maintenance subscription such as Ubuntu Pro/ESM, Red Hat ELS, Windows Server ESU, or an equivalent provider program.\n3. Prefer migration to a current OS image over relying on extended support indefinitely.\n4. Rebuild immutable images, launch templates, scale sets, managed instance groups, and IaC modules so new compute instances do not reintroduce unsupported OS versions.\n5. For stateful servers, create backups and test application compatibility before in-place upgrades or replacement.\n6. Re-run assessment and track exceptions with owner, business reason, and expiry date.\n\n### Provider guidance\n\n- AWS: migrate Amazon Linux 2 instances to Amazon Linux 2023 before the Amazon Linux 2 end-of-support date, and replace old AMIs in launch templates and Auto Scaling groups.\n- Azure: update VM image references, VM scale set models, and Azure Compute Gallery images to supported OS releases.\n- Google Cloud: replace deprecated public images and custom images with supported image families.\n- Alibaba Cloud: migrate ECS instances created from unsupported public or custom images to a supported OS release.\n\n### References\n\n- https://ubuntu.com/security/esm\n- https://www.centos.org/centos-linux/\n- https://access.redhat.com/articles/7005471\n- https://www.debian.org/News/2024/20240615\n- https://aws.amazon.com/amazon-linux-2/faqs/\n- https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support\n- https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+  "remediationDescription": "## Remediation\n\nThis check uses observed guest OS lifecycle data (`cyscaleOSIsOutdated`, `osName`, and related guest OS fields). A VM source image reference is retained for context but is not proof of the OS currently installed inside the VM; in-place upgrades can leave that reference unchanged.\n\n### Confirm the affected guest OS\n\n1. Open the asset and compare the reported guest OS name and version with the cloud provider runtime or guest inventory.\n2. On Azure, use the VM Run command or the guest OS directly to verify the installed release. Azure Compute instance view reports the running `osName` and `osVersion`; the VM image reference describes the source image and may be stale after an in-place upgrade.\n3. If guest OS fields are missing or disagree with the machine, refresh/sync the VM inventory and verify that provider guest/instance-view data is being collected before changing the machine. Report a persistent mismatch as a collection issue; do not upgrade an already-supported guest based only on a stale image reference.\n\n### Remediate an unsupported guest\n\n4. Confirm the exact OS lifecycle and any active extended-support entitlement with the OS vendor.\n5. Prefer a tested migration or rebuild on a currently supported release. Back up state, test application and agent compatibility, and stage the change before production.\n6. Update image pipelines and infrastructure templates so replacement instances use the supported release.\n7. Verify the running guest OS after migration, wait for the next provider sync and lifecycle enrichment, then rerun assessment. The alert closes when the observed guest version is supported (`cyscaleOSIsOutdated` is false and no guest OS name matches an unsupported version).\n\n### References\n\n- Azure Compute instance view reports the running OS name/version: https://learn.microsoft.com/en-us/rest/api/compute/virtual-machines/instance-view\n- Ubuntu lifecycle and ESM: https://ubuntu.com/security/esm\n- Red Hat lifecycle: https://access.redhat.com/articles/7005471\n- Debian releases: https://www.debian.org/releases/\n- Amazon Linux 2 lifecycle: https://aws.amazon.com/amazon-linux-2/faqs/\n- Windows Server lifecycle: https://learn.microsoft.com/en-us/lifecycle/",
   "isEnabled": true
 }

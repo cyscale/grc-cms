@@ -18,7 +18,7 @@
       "query": "entra-tenants"
     }
   ],
-  "remediationDescription": "1. Open the `Service Settings` page at [https://account.activedirectory.windowsazure.com/UserManagement/MfaSettings.aspx](https://account.activedirectory.windowsazure.com/UserManagement/MfaSettings.aspx). You might have to append the tenant ID to the URL: `?tenantId=yourtenantID`\n2. Uncheck `Allow users to remember multi-factor authentication on devices they trust`.",
+  "remediationDescription": "## Remediation and verification\n\nThis manual control checks the legacy **Allow users to remember multi-factor authentication on devices they trust** setting. Open the Microsoft MFA service settings page, select the correct tenant if prompted, clear that option, and save.\n\nVerify the option remains unchecked in the tenant's service settings after saving. Because this is a manual control, closure requires the configured manual evidence/assessment workflow; a cloud inventory query cannot establish that this legacy setting changed. Prefer Conditional Access persistent-browser-session controls where applicable. [Manage MFA service settings](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings).",
   "isEnabled": true,
   "severity": 2,
   "description": "Connector with 'Allow users to remember multi-factor authentication on devices they trust' enabled"

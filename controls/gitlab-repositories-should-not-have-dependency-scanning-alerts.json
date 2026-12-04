@@ -8,20 +8,7 @@
   "requiredModules": [
     "code_security"
   ],
-  "rules": [
-    {
-      "cloudProviders": [
-        "gitlab"
-      ],
-      "comparator": "eq",
-      "expectedResult": "[]",
-      "subjects": [
-        "Code Security"
-      ],
-      "query": "gitlab-repositories-with-dependency-scanning-alerts",
-      "isManual": false
-    }
-  ],
-  "remediationDescription": "## Remediation\n\nReview the dependency scanning vulnerability in GitLab, upgrade the affected dependency or remove it, and merge the fix after tests and pipelines pass. Dismiss only false positives or accepted risks with a documented reason.",
-  "isEnabled": true
+  "rules": [],
+  "remediationDescription": "## Remediation\n\nUpgrade the vulnerable package to the fixed version shown on the finding. If no fixed version is available, remove or replace the dependency or apply the vendor mitigation. Run the dependency scanning pipeline again and confirm the finding is no longer open. In GitLab, open **Secure \u2192 Vulnerability report**, filter by the repository and dependency scanning, inspect the finding\u2019s package, manifest, and fixed version, then create and merge the tested dependency update. Do not dismiss it solely to clear the alert; use dismissal only for a confirmed false positive or approved risk with a recorded reason. After the next GitLab sync and assessment, Cyscale should close the alert when the open finding is absent.\n\n**Assessment status:** This check is temporarily disabled because Apollo currently does not scope code-security finding results to the connector under assessment. Re-enable it only after connector scoping is enforced and verified; otherwise findings from another GitLab/GitHub connector could create false positives. The query uses the current `CodeSecurityFinding` schema and the open-finding data path.",
+  "isEnabled": false
 }

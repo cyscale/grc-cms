@@ -22,6 +22,6 @@
       "isManual": false
     }
   ],
-  "remediationDescription": "## Remediation\n\nUpdate the default branch protection rule or repository ruleset to require pull request reviews before merge.",
+  "remediationDescription": "## Remediation and verification\n\nThe query flags a repository when the collector reports `requiresPRReview: false` for its default branch. Require at least one approving review before merge. Confirm the branch name and repository first; the token used by `gh` needs repository administration write permission.\n\n```bash\nOWNER='<owner>'\nREPO='<repository>'\nBRANCH='<default-branch>'\ngh api --method PATCH \"repos/$OWNER/$REPO/branches/$BRANCH/protection/required_pull_request_reviews\" \\\n  -F required_approving_review_count=1 \\\n  -F dismiss_stale_reviews=true\ngh api \"repos/$OWNER/$REPO/branches/$BRANCH/protection/required_pull_request_reviews\" \\\n  --jq '{required_approving_review_count, dismiss_stale_reviews}'\n```\n\nUse a branch ruleset instead if that is how the repository manages default-branch protections, and confirm the collector reflects that enforcement. The query closes when the refreshed repository data reports `requiresPRReview: true`. [GitHub protected-branch API](https://docs.github.com/en/rest/branches/branch-protection).",
   "isEnabled": true
 }

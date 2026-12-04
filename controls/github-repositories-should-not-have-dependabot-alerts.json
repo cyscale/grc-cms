@@ -22,6 +22,6 @@
       "isManual": false
     }
   ],
-  "remediationDescription": "## Remediation\n\nReview the Dependabot alert in GitHub, upgrade the affected dependency or remove it, and merge the fix after tests pass. If the alert is not exploitable, dismiss it in GitHub with a documented reason.",
+  "remediationDescription": "## Remediation\n\n1. Open **Security \u2192 Dependabot alerts** in the repository and select each open critical alert reported by Cyscale.\n2. Review the affected package, manifest, vulnerable range, and fixed version. Upgrade to the fixed version or a supported non-vulnerable release; remove the dependency if unused.\n3. Update the lockfile, run tests and the dependency scanning workflow, and merge the change through the normal pull request review process.\n4. If the alert is a confirmed false positive or the risk is formally accepted, dismiss it in GitHub with the appropriate reason and a comment. Do not dismiss an alert solely to clear the Cyscale result.\n5. After the next GitHub sync and Cyscale assessment, the control passes when no open critical Dependabot alert remains.\n\nSee GitHub\u2019s Dependabot alert guidance: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts",
   "isEnabled": true
 }

@@ -22,6 +22,6 @@
       "isManual": false
     }
   ],
-  "remediationDescription": "## Remediation\n\nReview the code scanning alert in GitHub, fix the vulnerable code path or configuration issue, and merge the remediation through the normal pull request workflow. Dismiss only false positives with a documented reason.",
+  "remediationDescription": "## Remediation\n\n1. Open the repository\u2019s **Security \u2192 Code scanning** alert list and select each open high or critical alert reported by Cyscale.\n2. Review the rule, affected file and line, data flow, and suggested fix. Patch the vulnerable code or workflow configuration in a branch; add a regression test where appropriate.\n3. Run the repository\u2019s code-scanning workflow on the proposed change, review the results, and merge only after required checks pass.\n4. If the alert is a confirmed false positive or accepted risk, close it in GitHub with the appropriate reason and a comment recording the evidence. Removing the code alone does not always close a GitHub alert; verify its state in GitHub.\n5. After the next GitHub connector sync and Cyscale assessment, the control passes when no open high or critical code-scanning alert remains.\n\nSee GitHub\u2019s alert workflow: https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts",
   "isEnabled": true
 }

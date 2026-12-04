@@ -22,6 +22,6 @@
       "isManual": false
     }
   ],
-  "remediationDescription": "## Remediation\n\nDisable force pushes in the default branch protection rule or repository ruleset. Limit bypass permissions to narrowly scoped administrators or automation accounts.",
+  "remediationDescription": "## Remediation\n\n1. In the repository, open **Settings \u2192 Rules \u2192 Rulesets** and inspect the active rulesets that target the default branch. For classic protection, open **Settings \u2192 Branches** and edit the default branch rule.\n2. Disable **Allow force pushes** (and remove any broad bypass that can override this restriction). Ensure the rule is active and targets the intended default branch.\n3. If using classic branch protection, verify with GitHub CLI:\n\n```bash\nOWNER=\"YOUR_OWNER\"\nREPO=\"YOUR_REPOSITORY\"\nBRANCH=\"YOUR_DEFAULT_BRANCH\"\ngh api \"repos/$OWNER/$REPO/branches/$BRANCH/protection\" --jq '.allow_force_pushes.enabled'\n```\n\n4. Confirm the result is `false`. Rulesets must be reviewed in the Rulesets page because the branch-protection endpoint verifies classic protection only.\n5. After the next GitHub sync and Cyscale assessment, the control passes when the repository\u2019s `allowsForcePushes` field is false.\n\nSee https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches and https://docs.github.com/en/rest/branches/branch-protection.",
   "isEnabled": true
 }

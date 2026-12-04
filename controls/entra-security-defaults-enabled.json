@@ -18,7 +18,7 @@
       "isManual": false
     }
   ],
-  "remediationDescription": "From Azure Portal \n\n\nTo enable security defaults in your directory: \n1. Open [Entra ID Tenant | Properties](https://portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Properties)\n3. Select `Manage security defaults`\n4. Set `Security defaults` to `Enabled` \n5. Select Save",
+  "remediationDescription": "## Remediation and verification\n\nEnable Microsoft Entra security defaults only after checking compatibility with Conditional Access and existing authentication policies. In the Entra admin center, open **Identity → Overview → Properties → Manage security defaults**, select **Enabled**, and save.\n\nVerify the saved tenant setting and rerun collection; the graph query checks the tenant security-defaults state. If the organization uses Conditional Access, use the intended licensing and policy design rather than enabling overlapping controls without review. [Security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults).",
   "isEnabled": true,
   "severity": 2,
   "description": "Connector without security Defaults enabled"

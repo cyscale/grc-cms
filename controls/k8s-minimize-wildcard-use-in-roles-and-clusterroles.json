@@ -28,7 +28,7 @@
       "query": "k8s-clusterroles-with-wildcard-rules"
     }
   ],
-  "remediationDescription": "Where possible, replace any use of wildcards in ClusterRoles and Roles with specific objects or actions.\n\n**References**\n1. [https://kubernetes.io/docs/concepts/security/rbac-good-practices/#least-privilege](https://kubernetes.io/docs/concepts/security/rbac-good-practices/#least-privilege)",
+  "remediationDescription": "## Remediation and verification\n\nThe associated query flags a Role or ClusterRole only when one rule has wildcard verbs **and** wildcard resources, with the core API group or wildcard API group. Replace each such rule with explicit verbs, resources, and API groups needed by its subjects; splitting permissions across narrow rules is appropriate.\n\n```bash\nkubectl get role,clusterrole -A -o yaml\nkubectl describe role <role> -n <namespace>\nkubectl describe clusterrole <clusterrole>\n```\n\nEdit and apply the reviewed RBAC manifest, then verify that no rule still combines `verbs: [\"*\"]` and `resources: [\"*\"]` for the checked API group. Preserve necessary access while narrowing it; do not remove bindings without checking consumers.\n\n```bash\nkubectl apply -f <reviewed-rbac.yaml>\nkubectl get role,clusterrole -A -o yaml\n```\n\nThe query closes when no Role/ClusterRole contains that wildcard combination. [Kubernetes RBAC least privilege](https://kubernetes.io/docs/concepts/security/rbac-good-practices/#least-privilege).",
   "isEnabled": true,
   "description": "Do not generally admit Roles and ClusterRoles which make use of wildcard rights.",
   "severity": 3

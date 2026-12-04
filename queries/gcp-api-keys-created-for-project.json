@@ -1,0 +1,5 @@
+{
+  "name": "GCP projects with API keys",
+  "slug": "gcp-api-keys-created-for-project",
+  "query": "{ apiKeys { ...AssetFragment } }"
+}

@@ -42,7 +42,7 @@
       "returnPath": "clusterRoleBindings"
     }
   ],
-  "remediationDescription": "Where possible, remove `create` access to `pod` objects in the cluster.\n\n**References**\n\n1. [https://workbench.cisecurity.org/sections/1126661/recommendations/1838592](https://workbench.cisecurity.org/sections/1126661/recommendations/1838592)\n\n2. [https://kubernetes.io/docs/reference/access-authn-authz/rbac/](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)",
+  "remediationDescription": "## Remediation and verification\n\nThe associated queries flag **bound Roles or ClusterRoles** that grant `create` (or `*`) on core `pods` (or `*`). Find the binding and all subjects before changing access; pod creation can also grant indirect access to mounted Secrets, service accounts, and node resources.\n\n```bash\nkubectl get role,clusterrole,rolebinding,clusterrolebinding -A -o yaml\nkubectl auth can-i create pods --as=<subject> -n <namespace>\n```\n\nRemove the matching `create pods`/wildcard rule from the referenced role, or remove its binding if no longer needed. Replace it only with the narrowest required resource and verb permissions; apply the reviewed RBAC manifest.\n\n```bash\nkubectl apply -f <reviewed-rbac.yaml>\nkubectl auth can-i create pods --as=<subject> -n <namespace>\nkubectl auth can-i create pods --as=<subject>\n```\n\nRepeat for each subject and scope. The graph query will return no affected binding once no bound role has the matching grant. [Kubernetes RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/).",
   "isEnabled": true,
   "severity": 1,
   "description": "Minimize access to create pods"
