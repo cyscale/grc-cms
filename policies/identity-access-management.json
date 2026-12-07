@@ -52,9 +52,6 @@
           "control": "aws-iam-14"
         },
         {
-          "control": "gcp-monitoring-2"
-        },
-        {
           "control": "okta-strong-factors"
         }
       ]
@@ -174,7 +171,7 @@
           "control": "aws-1-3-0-iam-22"
         },
         {
-          "control": "gcp.iam.2"
+          "control": "gcp-iam-2"
         },
         {
           "control": "gcp.iam.3"
@@ -183,19 +180,19 @@
           "control": "gcp.iam.4"
         },
         {
-          "control": "gcp.iam.5"
+          "control": "gcp-iam-5"
         },
         {
-          "control": "gcp.logging.1"
+          "control": "gcp-logging-1"
         },
         {
-          "control": "gcp.vm.1"
+          "control": "gcp-vm-1"
         },
         {
-          "control": "gcp.kubernetes.17"
+          "control": "gcp-kubernetes-17"
         },
         {
-          "control": "gcp.kubernetes.18"
+          "control": "gcp-kubernetes-18"
         },
         {
           "control": "gcp-project-lvl-service-account-roles"

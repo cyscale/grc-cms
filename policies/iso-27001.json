@@ -98,7 +98,7 @@
           "control": "gcp-sql-no-public-ips"
         },
         {
-          "control": "cis-alibaba-1-0-0-storage-2"
+          "control": "object-containers-with-public-access"
         },
         {
           "control": "cis-alibaba-1-0-0-storage-8"
@@ -352,10 +352,10 @@
           "control": "entra-users-create-ms365-groups"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
-          "control": "azure-1-3-0-storage-2"
+          "control": "azure-storage-keys-regenerated"
         },
         {
           "control": "azure-deny-access-storage-account"
@@ -533,10 +533,10 @@
           "control": "entra-users-create-ms365-groups"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
-          "control": "azure-1-3-0-storage-2"
+          "control": "azure-storage-keys-regenerated"
         },
         {
           "control": "azure-deny-access-storage-account"
@@ -594,7 +594,7 @@
           "control": "gcp-sql-no-public-ips"
         },
         {
-          "control": "cis-alibaba-1-0-0-storage-2"
+          "control": "object-containers-with-public-access"
         },
         {
           "control": "cis-alibaba-1-0-0-storage-8"
@@ -671,7 +671,7 @@
           "control": "gcp-sql-no-public-ips"
         },
         {
-          "control": "cis-alibaba-1-0-0-storage-2"
+          "control": "object-containers-with-public-access"
         },
         {
           "control": "cis-alibaba-1-0-0-storage-8"
@@ -977,10 +977,10 @@
           "control": "entra-users-create-ms365-groups"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
-          "control": "azure-1-3-0-storage-2"
+          "control": "azure-storage-keys-regenerated"
         },
         {
           "control": "azure-deny-access-storage-account"
@@ -1057,7 +1057,7 @@
           "control": "entra-restrict-access-to-admin-center"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
           "control": "azure-additional-email-address"
@@ -1229,10 +1229,10 @@
           "control": "entra-users-create-ms365-groups"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
-          "control": "azure-1-3-0-storage-2"
+          "control": "azure-storage-keys-regenerated"
         },
         {
           "control": "azure-deny-access-storage-account"
@@ -1306,7 +1306,7 @@
           "control": "entra-restrict-access-to-admin-center"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
           "control": "azure-sql-db-disallow-any-ip"
@@ -1370,7 +1370,7 @@
           "control": "entra-restrict-access-to-admin-center"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
           "control": "azure-rbac-kubernetes"
@@ -1413,7 +1413,7 @@
           "control": "entra-restrict-access-to-admin-center"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
           "control": "azure-rbac-kubernetes"
@@ -1567,7 +1567,7 @@
           "control": "azure-key-vaults-store-secrets"
         },
         {
-          "control": "azure-1-3-0-logging-1-4"
+          "control": "azure-logging-storage-account-activity-logs-cmk"
         }
       ]
     },
@@ -1784,7 +1784,7 @@
           "control": "azure-defender-for-storage"
         },
         {
-          "control": "azure-defender-for-containers"
+          "control": "microsoft-defender-for-containers"
         },
         {
           "control": "azure-defender-for-key-vault"
@@ -1990,7 +1990,7 @@
           "control": "gcp-vm-3"
         },
         {
-          "control": "gcp-1-1-0-sql-2-1"
+          "control": "gcp-postgres-log-checkpoints-enabled"
         },
         {
           "control": "gcp-log-connections-db-flag-postgresql"
@@ -1999,13 +1999,13 @@
           "control": "gcp-log-disconnections-db-flag-postgresql"
         },
         {
-          "control": "gcp-1-1-0-sql-2-4"
+          "control": "gcp-postgres-log-lock-waits-enabled"
         },
         {
           "control": "gcp-log-min-messages-db-flag-postgresql"
         },
         {
-          "control": "gcp-1-1-0-sql-2-6"
+          "control": "gcp-postgres-log-temp-files-enabled"
         },
         {
           "control": "gcp-log-min-duration-statement-db-flag-postgresql"
@@ -2143,7 +2143,7 @@
           "control": "azure-defender-for-storage"
         },
         {
-          "control": "azure-defender-for-containers"
+          "control": "microsoft-defender-for-containers"
         },
         {
           "control": "azure-defender-for-key-vault"
@@ -2155,7 +2155,7 @@
           "control": "azure-defender-cloud-apps-selected"
         },
         {
-          "control": "azure-1-3-0-storage-2"
+          "control": "azure-storage-keys-regenerated"
         },
         {
           "control": "azure-log-queue-read-write-delete"
@@ -2167,7 +2167,7 @@
           "control": "azure-log-blob-read-write-delete"
         },
         {
-          "control": "azure-storage-accounts-without-table-diag-settings"
+          "control": "azure-storage-account-table-service-logging"
         },
         {
           "control": "azure-sql-server-auditing"
@@ -2194,7 +2194,7 @@
           "control": "azure-diagnostic-settings-categories"
         },
         {
-          "control": "azure-1-3-0-logging-1-4"
+          "control": "azure-logging-storage-account-activity-logs-cmk"
         },
         {
           "control": "azure-key-vault-logging-enabled"
@@ -2212,19 +2212,19 @@
           "control": "azure-alert-delete-nsg"
         },
         {
-          "control": "azure-1-3-0-logging-2-5"
-        },
-        {
           "control": "azure-alert-create-update-sec-solution"
         },
         {
           "control": "azure-alert-delete-sec-solution"
         },
         {
-          "control": "azure-1-3-0-logging-2-9"
+          "control": "azure-alert-create-update-sql-firewall"
         },
         {
-          "control": "azure-1-3-0-networking-4"
+          "control": "azure-alert-delete-sql-firewall"
+        },
+        {
+          "control": "azure-networking-nsg-flow-log-retention"
         },
         {
           "control": "azure-expiration-secrets-key-vault"
@@ -2375,10 +2375,10 @@
           "control": "entra-restrict-access-to-admin-center"
         },
         {
-          "control": "azure-1-3-0-iam-21"
+          "control": "azure-no-custom-admin-role"
         },
         {
-          "control": "azure-1-3-0-logging-1-4"
+          "control": "azure-logging-storage-account-activity-logs-cmk"
         },
         {
           "control": "azure-1-3-0-security-3"
@@ -2415,7 +2415,7 @@
           "control": "cis-alibaba-1-0-0-logging-2"
         },
         {
-          "control": "azure-1-3-0-logging-1-4"
+          "control": "azure-logging-storage-account-activity-logs-cmk"
         }
       ]
     },
@@ -2566,7 +2566,7 @@
           "control": "cis-alibaba-1-0-0-networking-5"
         },
         {
-          "control": "cis-alibaba-1-0-0-storage-2"
+          "control": "object-containers-with-public-access"
         },
         {
           "control": "cis-alibaba-1-0-0-storage-4"
@@ -2629,7 +2629,7 @@
           "control": "azure-https-transfer-enabled"
         },
         {
-          "control": "azure-1-3-0-storage-2"
+          "control": "azure-storage-keys-regenerated"
         },
         {
           "control": "azure-deny-access-storage-account"
@@ -2699,7 +2699,7 @@
           "control": "aws-ec2-1"
         },
         {
-          "control": "aws-networking-4"
+          "control": "aws-1-4-0-networking-4"
         },
         {
           "control": "aws-networking-5"
@@ -2818,7 +2818,7 @@
           "control": "aws-ec2-1"
         },
         {
-          "control": "aws-networking-4"
+          "control": "aws-1-4-0-networking-4"
         },
         {
           "control": "aws-networking-5"
@@ -2881,7 +2881,7 @@
           "control": "gcp-networking-13"
         },
         {
-          "control": "cis-alibaba-1-0-0-storage-2"
+          "control": "object-containers-with-public-access"
         },
         {
           "control": "cis-alibaba-1-0-0-storage-8"

@@ -93,7 +93,7 @@
           "control": "k8s-apply-security-context-correctly-to-pods-and-containers"
         },
         {
-          "control": "The default namespace should not be used"
+          "control": "k8s-the-default-namespace-should-not-be-used"
         }
       ]
     },

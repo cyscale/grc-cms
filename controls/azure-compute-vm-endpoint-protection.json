@@ -1,12 +1,25 @@
 {
-  "body": "Install endpoint protection for all virtual machines.\n\n### Rationale\n\nInstalling endpoint protection systems (like anti-malware for Azure) provides real-time protection capability that helps identify and remove viruses, spyware, and other malicious software. These systems also offer configurable alerts when known malicious or unwanted software attempts to install itself or run on Azure systems.\n\n### Impact\n\nEndpoint protection will incur additional costs.\n\n### Default Value\n\nBy default, no endpoint protection is installed.",
+  "body": "Review every Azure virtual machine and confirm that an approved endpoint-protection product is installed, healthy, and reporting. Cyscale does not currently collect a reliable protection-health signal for this control, so it is assessed manually.",
   "name": "Ensure that Endpoint Protection for all Virtual Machines is installed",
   "slug": "azure-compute-vm-endpoint-protection",
   "isInsight": false,
   "alertForSecondaryOnly": false,
-  "rules": [],
-  "remediationDescription": "Follow Microsoft Azure documentation to install endpoint protection from the security center. Alternatively, you can employ your endpoint protection tool for your OS.\n\n### References\n\n- [https://learn.microsoft.com/en-us/azure/security/fundamentals/antimalware](https://learn.microsoft.com/en-us/azure/security/fundamentals/antimalware)\n\n\n### Azure Portal (Asset-Level)\n1. Open the affected resource from the finding details in Azure Portal.\n2. Navigate to the relevant Security/Configuration/Networking blade.\n3. Apply the control-specific secure setting.\n4. Save and re-run the check.",
+  "rules": [
+    {
+      "isManual": true,
+      "cloudProviders": [
+        "azure"
+      ],
+      "comparator": "eq",
+      "expectedResult": "[]",
+      "subjects": [
+        "VM"
+      ],
+      "query": "azure-vm-endpoint-protection-manual"
+    }
+  ],
+  "remediationDescription": "Verify endpoint-protection installation and healthy reporting in the organization’s approved security console. Record the agent/product and last healthy check for each VM, then remediate uncovered or unhealthy machines.",
   "isEnabled": true,
   "severity": 1,
-  "description": "Endpoint Protection for all Virtual Machines is installed"
+  "description": "Azure VMs without verified endpoint-protection coverage"
 }

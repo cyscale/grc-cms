@@ -409,7 +409,7 @@
           "control": "gcp-bucket-lock-log-buckets"
         },
         {
-          "control": "gcp-1-1-0-sql-2-1"
+          "control": "gcp-postgres-log-checkpoints-enabled"
         },
         {
           "control": "gcp-log-connections-db-flag-postgresql"
@@ -418,13 +418,13 @@
           "control": "gcp-log-disconnections-db-flag-postgresql"
         },
         {
-          "control": "gcp-1-1-0-sql-2-4"
+          "control": "gcp-postgres-log-lock-waits-enabled"
         },
         {
           "control": "gcp-log-min-messages-db-flag-postgresql"
         },
         {
-          "control": "gcp-1-1-0-sql-2-6"
+          "control": "gcp-postgres-log-temp-files-enabled"
         },
         {
           "control": "aws-monitoring-14"
@@ -442,7 +442,7 @@
           "control": "azure-sql-db-disallow-any-ip"
         },
         {
-          "control": "azure-1-3-0-networking-4"
+          "control": "azure-networking-nsg-flow-log-retention"
         },
         {
           "control": "azure-network-watcher-enabled"
@@ -494,9 +494,6 @@
         },
         {
           "control": "azure-activity-log-alerts-create-or-update-nsg"
-        },
-        {
-          "control": "azure-1-3-0-logging-2-5"
         },
         {
           "control": "azure-alert-create-update-public-ip-addr"
@@ -626,7 +623,7 @@
           "control": "azure-sql-server-auditing-retention"
         },
         {
-          "control": "azure-1-3-0-networking-4"
+          "control": "azure-networking-nsg-flow-log-retention"
         },
         {
           "control": "aws-ecs-3-process-name-space"
@@ -768,9 +765,6 @@
         },
         {
           "control": "gcp-kubernetes-12"
-        },
-        {
-          "control": "gcp-1-1-0-iam-2"
         },
         {
           "control": "gcp-1-1-0-iam-3"
@@ -1027,7 +1021,7 @@
           "control": "azure-sql-db-disallow-any-ip"
         },
         {
-          "control": "azure-1-3-0-networking-4"
+          "control": "azure-networking-nsg-flow-log-retention"
         },
         {
           "control": "azure-network-watcher-enabled"

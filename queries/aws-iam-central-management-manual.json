@@ -1,0 +1,6 @@
+{
+  "name": "AWS accounts for manual identity-management review",
+  "slug": "aws-iam-central-management-manual",
+  "query": "{ connectors(where: { cloudProvider: { eq: \"aws\" } }) { ...AssetFragment } }",
+  "isManual": true
+}

@@ -104,7 +104,7 @@
     "gcp-vm-6",
     "gcp-vms-public-ip-addresses",
     "k8s-apply-security-context-correctly-to-pods-and-containers",
-    "k8s-do-not-generally-permit-containers-to-be-run-with-the-hostIPC-flag-set-to-true",
+    "k8s-do-not-generally-permit-containers-to-be-run-with-the-hostipc-flag-set-to-true",
     "k8s-ensure-namespace-enable-restricted-pod-security-admission",
     "k8s-ensure-service-account-tokens-are-only-mounted-where-necessary",
     "k8s-limit-use-of-bind-impersonate-and-escalate-in-permissions",

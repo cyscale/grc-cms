@@ -58,7 +58,7 @@
           "control": "gcp-service-account-admin-privileges"
         },
         {
-          "control": "gcp-1-1-0-iam-2"
+          "control": "users-without-mfa"
         },
         {
           "control": "gcp-project-lvl-service-account-roles"

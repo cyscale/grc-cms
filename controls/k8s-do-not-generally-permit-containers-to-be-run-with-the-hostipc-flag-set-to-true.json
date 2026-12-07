@@ -1,7 +1,7 @@
 {
   "body": "A container running in the host's IPC namespace can use IPC to interact with processes outside the container.\r\n\nThere should be at least one admission control policy defined which does not permit containers to share the host IPC namespace.\r\n\nIf you need to run containers which require hostIPC, this should be defined in a separate policy and you should carefully check to ensure that only limited service accounts and users are given permission to use that policy.",
   "name": "Minimize the admission of containers wishing to share the host IPC namespace",
-  "slug": "k8s-do-not-generally-permit-containers-to-be-run-with-the-hostIPC-flag-set-to-true",
+  "slug": "k8s-do-not-generally-permit-containers-to-be-run-with-the-hostipc-flag-set-to-true",
   "isInsight": false,
   "alertForSecondaryOnly": false,
   "rules": [

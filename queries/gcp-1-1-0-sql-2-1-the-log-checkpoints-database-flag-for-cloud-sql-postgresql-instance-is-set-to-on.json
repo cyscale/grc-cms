@@ -1,1 +1,5 @@
-{"name":"The 'log_checkpoints' database flag for Cloud SQL PostgreSQL instance is set to 'on'","slug":"gcp-1-1-0-sql-2-1-the-log-checkpoints-database-flag-for-cloud-sql-postgresql-instance-is-set-to-on","query":"{ cloudSqlInstances( where: { engine: { eq: \"postgresql\" } cloudProvider: { eq: \"gcp\" } dbFlags_SOME: { name: { eq: \"log_checkpoints\" }, value: { eq: \"off\" } } } ) { ...AssetFragment }}"}
+{
+  "name": "The 'log_checkpoints' database flag for Cloud SQL PostgreSQL instance is set to 'on'",
+  "slug": "gcp-1-1-0-sql-2-1-the-log-checkpoints-database-flag-for-cloud-sql-postgresql-instance-is-set-to-on",
+  "query": "{\n  cloudSqlInstances(\n    where: {\n      engine: { eq: \"postgresql\" }\n      cloudProvider: { eq: \"gcp\" }\n      OR: [\n        { dbFlags_NONE: { name: { eq: \"log_checkpoints\" } } }\n        { dbFlags_SOME: { name: { eq: \"log_checkpoints\" }, NOT: { value: { eq: \"on\" } } } }\n      ]\n    }\n  ) {\n    ...AssetFragment\n  }\n}"
+}

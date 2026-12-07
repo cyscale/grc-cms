@@ -249,9 +249,6 @@
           "control": "gcp-sql-no-whitelist-all-ips"
         },
         {
-          "control": "gcp-sql-db-no-public-ips"
-        },
-        {
           "control": "gcp-sql-no-public-ips"
         },
         {

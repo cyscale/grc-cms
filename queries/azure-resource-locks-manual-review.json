@@ -1,0 +1,6 @@
+{
+  "name": "Azure accounts for manual resource-lock review",
+  "slug": "azure-resource-locks-manual-review",
+  "query": "{ connectors(where: { cloudProvider: { eq: \"azure\" } }) { ...AssetFragment } }",
+  "isManual": true
+}

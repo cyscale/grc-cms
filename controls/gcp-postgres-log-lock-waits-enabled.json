@@ -1,0 +1,25 @@
+{
+  "name": "Ensure Cloud SQL PostgreSQL log_lock_waits is enabled",
+  "description": "Ensure Cloud SQL PostgreSQL log_lock_waits is enabled",
+  "slug": "gcp-postgres-log-lock-waits-enabled",
+  "body": "A missing or disabled log_lock_waits flag reduces visibility into database lock contention.\n\nThe check applies to Cloud SQL for PostgreSQL and uses the existing database-flag inventory query.",
+  "severity": 2,
+  "isEnabled": true,
+  "isInsight": false,
+  "alertForSecondaryOnly": false,
+  "rules": [
+    {
+      "isManual": false,
+      "cloudProviders": [
+        "gcp"
+      ],
+      "comparator": "eq",
+      "expectedResult": "[]",
+      "subjects": [
+        "CloudSQLInstance"
+      ],
+      "query": "gcp-1-1-0-sql-2-4-the-log-lock-waits-database-flag-for-cloud-sql-postgresql-instance-is-set-to-on"
+    }
+  ],
+  "remediationDescription": "Configure the Cloud SQL PostgreSQL database flag `log_lock_waits` to `on`. Preserve the instance’s other required database flags when updating the configuration, then verify the effective flag value after the instance applies the change.\n\n### References\n\n- https://cloud.google.com/sql/docs/postgres/flags"
+}

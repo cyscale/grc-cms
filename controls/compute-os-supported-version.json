@@ -19,9 +19,9 @@
     {
       "key": "ubuntu-18.04",
       "matchRegex": {
-        "imageName": "(?i).*(ubuntu.*(18[._-]?04|bionic)).*"
+        "osName": "(?i).*ubuntu.*(?:18[._-]?04|bionic)\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2023-05-31",
       "deadlineType": "os-end-of-standard-support",
       "sourceURL": "https://ubuntu.com/18-04",
@@ -37,9 +37,30 @@
     {
       "key": "ubuntu-18.04",
       "matchRegex": {
-        "osImage": "(?i).*(ubuntu.*(18[._-]?04|1804|bionic)).*"
+        "osImage": "(?i).*ubuntu.*(?:18[._-]?04|bionic)\\b.*"
       },
       "observedField": "osImage",
+      "dueDate": "2023-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/18-04",
+      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "ubuntu-18.04",
+      "matchRegex": {
+        "osNameEn": "(?i).*ubuntu.*(?:18[._-]?04|bionic)\\b.*"
+      },
+      "observedField": "osNameEn",
       "dueDate": "2023-05-31",
       "deadlineType": "os-end-of-standard-support",
       "sourceURL": "https://ubuntu.com/18-04",
@@ -53,11 +74,54 @@
       ]
     },
     {
+      "key": "ubuntu-18.04",
+      "matchRegex": {
+        "platformName": "(?i).*ubuntu.*(?:18[._-]?04|bionic)\\b.*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2023-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/18-04",
+      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "ubuntu-18.04",
+      "matchRegex": {
+        "platformName": "(?i)^(?:Ubuntu)$",
+        "platformVersion": "^18\\.04\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2023-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/18-04",
+      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
       "key": "ubuntu-20.04",
       "matchRegex": {
-        "imageName": "(?i).*(ubuntu.*(20[._-]?04|focal)).*"
+        "osName": "(?i).*ubuntu.*(?:20[._-]?04|focal)\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2025-05-31",
       "deadlineType": "os-end-of-standard-support",
       "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
@@ -73,9 +137,30 @@
     {
       "key": "ubuntu-20.04",
       "matchRegex": {
-        "osImage": "(?i).*(ubuntu.*(20[._-]?04|2004|focal)).*"
+        "osImage": "(?i).*ubuntu.*(?:20[._-]?04|focal)\\b.*"
       },
       "observedField": "osImage",
+      "dueDate": "2025-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
+      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "ubuntu-20.04",
+      "matchRegex": {
+        "osNameEn": "(?i).*ubuntu.*(?:20[._-]?04|focal)\\b.*"
+      },
+      "observedField": "osNameEn",
       "dueDate": "2025-05-31",
       "deadlineType": "os-end-of-standard-support",
       "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
@@ -89,11 +174,54 @@
       ]
     },
     {
+      "key": "ubuntu-20.04",
+      "matchRegex": {
+        "platformName": "(?i).*ubuntu.*(?:20[._-]?04|focal)\\b.*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2025-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
+      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "ubuntu-20.04",
+      "matchRegex": {
+        "platformName": "(?i)^(?:Ubuntu)$",
+        "platformVersion": "^20\\.04\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2025-05-31",
+      "deadlineType": "os-end-of-standard-support",
+      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
+      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
+      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
+      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
       "key": "centos-7",
       "matchRegex": {
-        "imageName": "(?i).*centos.*7.*"
+        "osName": "(?i).*centos[^0-9]*7\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2024-06-30",
       "deadlineType": "os-end-of-life",
       "sourceURL": "https://www.centos.org/centos-linux/",
@@ -109,7 +237,7 @@
     {
       "key": "centos-7",
       "matchRegex": {
-        "osImage": "(?i).*centos.*7.*"
+        "osImage": "(?i).*centos[^0-9]*7\\b.*"
       },
       "observedField": "osImage",
       "dueDate": "2024-06-30",
@@ -122,14 +250,78 @@
         90,
         30,
         7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "centos-7",
+      "matchRegex": {
+        "osNameEn": "(?i).*centos[^0-9]*7\\b.*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.centos.org/centos-linux/",
+      "summary": "CentOS Linux 7 has reached end of life.",
+      "disruptionRisk": "CentOS 7 no longer receives upstream security fixes.",
+      "recommendedTarget": "Rocky Linux 9, AlmaLinux 9, RHEL 9, or a supported provider image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
       ]
+    },
+    {
+      "key": "centos-7",
+      "matchRegex": {
+        "platformName": "(?i).*centos[^0-9]*7\\b.*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.centos.org/centos-linux/",
+      "summary": "CentOS Linux 7 has reached end of life.",
+      "disruptionRisk": "CentOS 7 no longer receives upstream security fixes.",
+      "recommendedTarget": "Rocky Linux 9, AlmaLinux 9, RHEL 9, or a supported provider image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "centos-7",
+      "matchRegex": {
+        "platformName": "(?i)^(?:CentOS(?: Linux)?)$",
+        "platformVersion": "^7\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.centos.org/centos-linux/",
+      "summary": "CentOS Linux 7 has reached end of life.",
+      "disruptionRisk": "CentOS 7 no longer receives upstream security fixes.",
+      "recommendedTarget": "Rocky Linux 9, AlmaLinux 9, RHEL 9, or a supported provider image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
     },
     {
       "key": "rhel-7",
       "matchRegex": {
-        "imageName": "(?i).*(rhel|red hat).*7.*"
+        "osName": "(?i).*(?:rhel|red hat)[^0-9]*7\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2024-06-30",
       "deadlineType": "os-end-of-maintenance",
       "sourceURL": "https://access.redhat.com/articles/7005471",
@@ -143,11 +335,93 @@
       ]
     },
     {
-      "key": "debian-10",
+      "key": "rhel-7",
       "matchRegex": {
-        "osImage": "(?i).*(debian.*10|buster).*"
+        "osImage": "(?i).*(?:rhel|red hat)[^0-9]*7\\b.*"
       },
       "observedField": "osImage",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-maintenance",
+      "sourceURL": "https://access.redhat.com/articles/7005471",
+      "summary": "Red Hat Enterprise Linux 7 has moved from Maintenance Support to Extended Life Phase.",
+      "disruptionRisk": "RHEL 7 requires Extended Life Cycle Support or migration to keep receiving security maintenance.",
+      "recommendedTarget": "RHEL 8 or RHEL 9",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "rhel-7",
+      "matchRegex": {
+        "osNameEn": "(?i).*(?:rhel|red hat)[^0-9]*7\\b.*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-maintenance",
+      "sourceURL": "https://access.redhat.com/articles/7005471",
+      "summary": "Red Hat Enterprise Linux 7 has moved from Maintenance Support to Extended Life Phase.",
+      "disruptionRisk": "RHEL 7 requires Extended Life Cycle Support or migration to keep receiving security maintenance.",
+      "recommendedTarget": "RHEL 8 or RHEL 9",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "rhel-7",
+      "matchRegex": {
+        "platformName": "(?i).*(?:rhel|red hat)[^0-9]*7\\b.*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-maintenance",
+      "sourceURL": "https://access.redhat.com/articles/7005471",
+      "summary": "Red Hat Enterprise Linux 7 has moved from Maintenance Support to Extended Life Phase.",
+      "disruptionRisk": "RHEL 7 requires Extended Life Cycle Support or migration to keep receiving security maintenance.",
+      "recommendedTarget": "RHEL 8 or RHEL 9",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "rhel-7",
+      "matchRegex": {
+        "platformName": "(?i)^(?:Red Hat Enterprise Linux(?: Server)?|RHEL)$",
+        "platformVersion": "^7\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-maintenance",
+      "sourceURL": "https://access.redhat.com/articles/7005471",
+      "summary": "Red Hat Enterprise Linux 7 has moved from Maintenance Support to Extended Life Phase.",
+      "disruptionRisk": "RHEL 7 requires Extended Life Cycle Support or migration to keep receiving security maintenance.",
+      "recommendedTarget": "RHEL 8 or RHEL 9",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "debian-10",
+      "matchRegex": {
+        "osName": "(?i).*(?:debian[^0-9]*10\\b|\\bbuster\\b).*"
+      },
+      "observedField": "osName",
       "dueDate": "2024-06-30",
       "deadlineType": "os-end-of-life",
       "sourceURL": "https://www.debian.org/News/2024/20240615",
@@ -161,11 +435,93 @@
       ]
     },
     {
-      "key": "debian-11",
+      "key": "debian-10",
       "matchRegex": {
-        "osImage": "(?i).*(debian.*11|bullseye).*"
+        "osImage": "(?i).*(?:debian[^0-9]*10\\b|\\bbuster\\b).*"
       },
       "observedField": "osImage",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.debian.org/News/2024/20240615",
+      "summary": "Debian 10 Buster LTS has reached end of life.",
+      "disruptionRisk": "Debian 10 no longer receives Debian LTS security updates.",
+      "recommendedTarget": "Debian 12 or a current provider-supported image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "debian-10",
+      "matchRegex": {
+        "osNameEn": "(?i).*(?:debian[^0-9]*10\\b|\\bbuster\\b).*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.debian.org/News/2024/20240615",
+      "summary": "Debian 10 Buster LTS has reached end of life.",
+      "disruptionRisk": "Debian 10 no longer receives Debian LTS security updates.",
+      "recommendedTarget": "Debian 12 or a current provider-supported image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "debian-10",
+      "matchRegex": {
+        "platformName": "(?i).*(?:debian[^0-9]*10\\b|\\bbuster\\b).*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.debian.org/News/2024/20240615",
+      "summary": "Debian 10 Buster LTS has reached end of life.",
+      "disruptionRisk": "Debian 10 no longer receives Debian LTS security updates.",
+      "recommendedTarget": "Debian 12 or a current provider-supported image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "debian-10",
+      "matchRegex": {
+        "platformName": "(?i)^(?:Debian(?: GNU/Linux)?)$",
+        "platformVersion": "^10\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2024-06-30",
+      "deadlineType": "os-end-of-life",
+      "sourceURL": "https://www.debian.org/News/2024/20240615",
+      "summary": "Debian 10 Buster LTS has reached end of life.",
+      "disruptionRisk": "Debian 10 no longer receives Debian LTS security updates.",
+      "recommendedTarget": "Debian 12 or a current provider-supported image",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "debian-11",
+      "matchRegex": {
+        "osName": "(?i).*(?:debian[^0-9]*11\\b|\\bbullseye\\b).*"
+      },
+      "observedField": "osName",
       "dueDate": "2026-08-31",
       "deadlineType": "os-end-of-lts",
       "sourceURL": "https://www.debian.org/releases/bullseye/",
@@ -179,11 +535,93 @@
       ]
     },
     {
+      "key": "debian-11",
+      "matchRegex": {
+        "osImage": "(?i).*(?:debian[^0-9]*11\\b|\\bbullseye\\b).*"
+      },
+      "observedField": "osImage",
+      "dueDate": "2026-08-31",
+      "deadlineType": "os-end-of-lts",
+      "sourceURL": "https://www.debian.org/releases/bullseye/",
+      "summary": "Debian 11 Bullseye LTS ends on August 31, 2026.",
+      "disruptionRisk": "Debian 11 instances should be planned for migration before LTS security maintenance ends.",
+      "recommendedTarget": "Debian 12",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "debian-11",
+      "matchRegex": {
+        "osNameEn": "(?i).*(?:debian[^0-9]*11\\b|\\bbullseye\\b).*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2026-08-31",
+      "deadlineType": "os-end-of-lts",
+      "sourceURL": "https://www.debian.org/releases/bullseye/",
+      "summary": "Debian 11 Bullseye LTS ends on August 31, 2026.",
+      "disruptionRisk": "Debian 11 instances should be planned for migration before LTS security maintenance ends.",
+      "recommendedTarget": "Debian 12",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "debian-11",
+      "matchRegex": {
+        "platformName": "(?i).*(?:debian[^0-9]*11\\b|\\bbullseye\\b).*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2026-08-31",
+      "deadlineType": "os-end-of-lts",
+      "sourceURL": "https://www.debian.org/releases/bullseye/",
+      "summary": "Debian 11 Bullseye LTS ends on August 31, 2026.",
+      "disruptionRisk": "Debian 11 instances should be planned for migration before LTS security maintenance ends.",
+      "recommendedTarget": "Debian 12",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "debian-11",
+      "matchRegex": {
+        "platformName": "(?i)^(?:Debian(?: GNU/Linux)?)$",
+        "platformVersion": "^11\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2026-08-31",
+      "deadlineType": "os-end-of-lts",
+      "sourceURL": "https://www.debian.org/releases/bullseye/",
+      "summary": "Debian 11 Bullseye LTS ends on August 31, 2026.",
+      "disruptionRisk": "Debian 11 instances should be planned for migration before LTS security maintenance ends.",
+      "recommendedTarget": "Debian 12",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
       "key": "amazon-linux-2",
       "matchRegex": {
-        "imageName": "(?i).*(amazon linux 2|amzn2).*"
+        "osName": "(?i).*(?:amazon linux 2|amzn2)\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2026-06-30",
       "deadlineType": "os-end-of-support",
       "sourceURL": "https://aws.amazon.com/amazon-linux-2/faqs/",
@@ -197,11 +635,72 @@
       ]
     },
     {
+      "key": "amazon-linux-2",
+      "matchRegex": {
+        "osNameEn": "(?i).*(?:amazon linux 2|amzn2)\\b.*"
+      },
+      "observedField": "osNameEn",
+      "dueDate": "2026-06-30",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://aws.amazon.com/amazon-linux-2/faqs/",
+      "summary": "Amazon Linux 2 reaches end of support on June 30, 2026.",
+      "disruptionRisk": "Amazon Linux 2 instances should be migrated before AWS ends support and security maintenance.",
+      "recommendedTarget": "Amazon Linux 2023",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ]
+    },
+    {
+      "key": "amazon-linux-2",
+      "matchRegex": {
+        "platformName": "(?i).*(?:amazon linux 2|amzn2)\\b.*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2026-06-30",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://aws.amazon.com/amazon-linux-2/faqs/",
+      "summary": "Amazon Linux 2 reaches end of support on June 30, 2026.",
+      "disruptionRisk": "Amazon Linux 2 instances should be migrated before AWS ends support and security maintenance.",
+      "recommendedTarget": "Amazon Linux 2023",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
+      "key": "amazon-linux-2",
+      "matchRegex": {
+        "platformName": "(?i)^(?:Amazon Linux)$",
+        "platformVersion": "^2\\b"
+      },
+      "observedField": "platformVersion",
+      "dueDate": "2026-06-30",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://aws.amazon.com/amazon-linux-2/faqs/",
+      "summary": "Amazon Linux 2 reaches end of support on June 30, 2026.",
+      "disruptionRisk": "Amazon Linux 2 instances should be migrated before AWS ends support and security maintenance.",
+      "recommendedTarget": "Amazon Linux 2023",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
       "key": "windows-server-2012",
       "matchRegex": {
-        "imageName": "(?i).*windows.*server.*2012.*"
+        "osName": "(?i).*windows.*server.*2012\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2023-10-10",
       "deadlineType": "os-end-of-support",
       "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support",
@@ -217,7 +716,28 @@
     {
       "key": "windows-server-2012",
       "matchRegex": {
-        "osNameEn": "(?i).*windows.*server.*2012.*"
+        "osImage": "(?i).*windows.*server.*2012\\b.*"
+      },
+      "observedField": "osImage",
+      "dueDate": "2023-10-10",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support",
+      "summary": "Windows Server 2012 and 2012 R2 have reached end of support.",
+      "disruptionRisk": "Windows Server 2012 workloads require ESU coverage or migration to keep receiving security updates.",
+      "recommendedTarget": "Windows Server 2022 or Windows Server 2025",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
+    },
+    {
+      "key": "windows-server-2012",
+      "matchRegex": {
+        "osNameEn": "(?i).*windows.*server.*2012\\b.*"
       },
       "observedField": "osNameEn",
       "dueDate": "2023-10-10",
@@ -233,11 +753,32 @@
       ]
     },
     {
+      "key": "windows-server-2012",
+      "matchRegex": {
+        "platformName": "(?i).*windows.*server.*2012\\b.*"
+      },
+      "observedField": "platformName",
+      "dueDate": "2023-10-10",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support",
+      "summary": "Windows Server 2012 and 2012 R2 have reached end of support.",
+      "disruptionRisk": "Windows Server 2012 workloads require ESU coverage or migration to keep receiving security updates.",
+      "recommendedTarget": "Windows Server 2022 or Windows Server 2025",
+      "notificationWindowsDays": [
+        90,
+        30,
+        7
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
+    },
+    {
       "key": "windows-server-2016",
       "matchRegex": {
-        "imageName": "(?i).*windows.*server.*2016.*"
+        "osName": "(?i).*windows.*server.*2016\\b.*"
       },
-      "observedField": "imageName",
+      "observedField": "osName",
       "dueDate": "2027-01-12",
       "deadlineType": "os-end-of-support",
       "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
@@ -252,76 +793,67 @@
       ]
     },
     {
-      "key": "ubuntu-18.04",
+      "key": "windows-server-2016",
       "matchRegex": {
-        "osName": "(?i).*ubuntu.*(18[._-]?04|1804|bionic).*"
+        "osImage": "(?i).*windows.*server.*2016\\b.*"
       },
-      "observedField": "osName",
-      "dueDate": "2023-05-31",
-      "deadlineType": "os-end-of-standard-support",
-      "sourceURL": "https://ubuntu.com/18-04",
-      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
-      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
-      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "observedField": "osImage",
+      "dueDate": "2027-01-12",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+      "summary": "Windows Server 2016 extended support ends on January 12, 2027.",
+      "disruptionRisk": "Windows Server 2016 workloads should be planned for migration before security updates end.",
+      "recommendedTarget": "Windows Server 2022 or Windows Server 2025",
       "notificationWindowsDays": [
+        180,
         90,
         30,
         7
-      ]
+      ],
+      "match": {
+        "internalAssetType": "Node"
+      }
     },
     {
-      "key": "ubuntu-18.04",
+      "key": "windows-server-2016",
       "matchRegex": {
-        "osNameEn": "(?i).*ubuntu.*(18[._-]?04|1804|bionic).*"
+        "osNameEn": "(?i).*windows.*server.*2016\\b.*"
       },
       "observedField": "osNameEn",
-      "dueDate": "2023-05-31",
-      "deadlineType": "os-end-of-standard-support",
-      "sourceURL": "https://ubuntu.com/18-04",
-      "summary": "Ubuntu 18.04 LTS has reached the end of standard support.",
-      "disruptionRisk": "VMs left on Ubuntu 18.04 require ESM coverage or migration to keep receiving security maintenance.",
-      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "dueDate": "2027-01-12",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+      "summary": "Windows Server 2016 extended support ends on January 12, 2027.",
+      "disruptionRisk": "Windows Server 2016 workloads should be planned for migration before security updates end.",
+      "recommendedTarget": "Windows Server 2022 or Windows Server 2025",
       "notificationWindowsDays": [
+        180,
         90,
         30,
         7
       ]
     },
     {
-      "key": "ubuntu-20.04",
+      "key": "windows-server-2016",
       "matchRegex": {
-        "osName": "(?i).*ubuntu.*(20[._-]?04|2004|focal).*"
+        "platformName": "(?i).*windows.*server.*2016\\b.*"
       },
-      "observedField": "osName",
-      "dueDate": "2025-05-31",
-      "deadlineType": "os-end-of-standard-support",
-      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
-      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
-      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
-      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
+      "observedField": "platformName",
+      "dueDate": "2027-01-12",
+      "deadlineType": "os-end-of-support",
+      "sourceURL": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+      "summary": "Windows Server 2016 extended support ends on January 12, 2027.",
+      "disruptionRisk": "Windows Server 2016 workloads should be planned for migration before security updates end.",
+      "recommendedTarget": "Windows Server 2022 or Windows Server 2025",
       "notificationWindowsDays": [
+        180,
         90,
         30,
         7
-      ]
-    },
-    {
-      "key": "ubuntu-20.04",
-      "matchRegex": {
-        "osNameEn": "(?i).*ubuntu.*(20[._-]?04|2004|focal).*"
-      },
-      "observedField": "osNameEn",
-      "dueDate": "2025-05-31",
-      "deadlineType": "os-end-of-standard-support",
-      "sourceURL": "https://ubuntu.com/blog/2024/11/21/ubuntu-20-04-lts-end-of-life-standard-support-is-coming-to-an-end-heres-how-to-prepare/",
-      "summary": "Ubuntu 20.04 LTS has reached the end of standard support.",
-      "disruptionRisk": "VMs left on Ubuntu 20.04 require ESM coverage or migration to keep receiving security maintenance.",
-      "recommendedTarget": "Ubuntu 22.04 LTS or Ubuntu 24.04 LTS",
-      "notificationWindowsDays": [
-        90,
-        30,
-        7
-      ]
+      ],
+      "match": {
+        "cloudProvider": "aws"
+      }
     }
   ],
   "body": "Compute workloads depend on the operating system lifecycle just as much as they depend on cloud service lifecycle dates. When a VM's installed OS reaches end of standard support, end of maintenance, or end of life, it may stop receiving security patches and can become incompatible with agents, extensions, package repositories, and compliance baselines.\n\nThis control evaluates the current OS-outdated signal and runtime OS metadata where available. Provider image references describe the source image and may not reflect an in-place operating system upgrade, so they are retained as context rather than used as proof of the installed OS version.",

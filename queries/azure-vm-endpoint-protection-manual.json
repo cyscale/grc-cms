@@ -1,0 +1,6 @@
+{
+  "name": "Azure VMs for manual endpoint-protection review",
+  "slug": "azure-vm-endpoint-protection-manual",
+  "query": "{ vms(where: { cloudProvider: { eq: \"azure\" } }) { ...AssetFragment } }",
+  "isManual": true
+}

@@ -5,5 +5,6 @@
   "description": "Legacy GKE control: review PodSecurityPolicy migration status",
   "severity": 2,
   "remediationDescription": "**Current recommendation**\n\nDo **not** try to enable PodSecurityPolicy on current GKE clusters. That feature was removed upstream in Kubernetes 1.25 and GKE documents migration away from PSP.\n\n**For legacy clusters that still use PSP**\n\n1. Inventory existing `PodSecurityPolicy` objects and the users, service accounts, or controllers that depend on them.\n2. Migrate those controls to Pod Security Admission labels and any supporting admission policy you require.\n3. Disable PSP before upgrading the cluster to versions where PSP is removed.\n\nExample namespace labels for Pod Security Admission:\n\n```bash\nkubectl label --overwrite ns [NAMESPACE]   pod-security.kubernetes.io/enforce=restricted   pod-security.kubernetes.io/audit=restricted   pod-security.kubernetes.io/warn=restricted\n```\n\nValidate the namespace labels:\n\n```bash\nkubectl get ns [NAMESPACE] --show-labels\n```\n\n**Important note**\n\nThis repository currently has no active automated rule for this control (`rules` is `null`). Treat it as legacy content that should eventually be replaced by modern Pod Security Admission controls rather than by a PSP enablement check.\n\n**References**\n\n1. https://cloud.google.com/kubernetes-engine/docs/how-to/migrate-podsecuritypolicy\n2. https://kubernetes.io/docs/concepts/security/pod-security-admission/",
-  "rules": null
+  "rules": null,
+  "isEnabled": false
 }

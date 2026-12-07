@@ -313,7 +313,7 @@
           "control": "gcp-local-infile-db-flag-mysql"
         },
         {
-          "control": "gcp-1-1-0-sql-2-6"
+          "control": "gcp-postgres-log-temp-files-enabled"
         },
         {
           "control": "gcp-bigquery-publicly-accessible"

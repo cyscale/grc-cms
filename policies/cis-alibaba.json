@@ -193,9 +193,6 @@
           "control": "object-containers-with-public-access"
         },
         {
-          "control": "cis-alibaba-1-0-0-storage-2"
-        },
-        {
           "control": "cis-alibaba-1-0-0-storage-3"
         },
         {

@@ -1,0 +1,6 @@
+{
+  "name": "AWS accounts for manual contact-information review",
+  "slug": "aws-iam-contact-information-manual",
+  "query": "{ iamAccountSummaries(where: { cloudProvider: { eq: \"aws\" } }) { ...AssetFragment } }",
+  "isManual": true
+}

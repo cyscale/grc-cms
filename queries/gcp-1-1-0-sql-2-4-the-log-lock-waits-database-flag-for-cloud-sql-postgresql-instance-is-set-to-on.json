@@ -1,1 +1,5 @@
-{"name":"The 'log_lock_waits' database flag for Cloud SQL PostgreSQL instance is set to 'on'","slug":"gcp-1-1-0-sql-2-4-the-log-lock-waits-database-flag-for-cloud-sql-postgresql-instance-is-set-to-on","query":"{ cloudSqlInstances( where: { engine: { eq: \"postgresql\" } cloudProvider: { eq: \"gcp\" } OR: [ { dbFlags_NONE: { name: { eq: \"log_lock_waits\" } } } { dbFlags_SOME: { name: { eq: \"log_lock_waits\" }, value: { eq: \"off\" } } } ] } ) { ...AssetFragment }}"}
+{
+  "name": "The 'log_lock_waits' database flag for Cloud SQL PostgreSQL instance is set to 'on'",
+  "slug": "gcp-1-1-0-sql-2-4-the-log-lock-waits-database-flag-for-cloud-sql-postgresql-instance-is-set-to-on",
+  "query": "{\n  cloudSqlInstances(\n    where: {\n      engine: { eq: \"postgresql\" }\n      cloudProvider: { eq: \"gcp\" }\n      OR: [\n        { dbFlags_NONE: { name: { eq: \"log_lock_waits\" } } }\n        { dbFlags_SOME: { name: { eq: \"log_lock_waits\" }, NOT: { value: { eq: \"on\" } } } }\n      ]\n    }\n  ) {\n    ...AssetFragment\n  }\n}"
+}

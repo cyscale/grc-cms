@@ -245,7 +245,7 @@
           "control": "azure-log-blob-read-write-delete"
         },
         {
-          "control": "azure-storage-accounts-without-table-diag-settings"
+          "control": "azure-storage-account-table-service-logging"
         },
         {
           "control": "azure-storage-account-minimum-tls"
@@ -306,7 +306,7 @@
           "control": "azure-log-disconnections-postgresql-server"
         },
         {
-          "control": "azure-single-servers-without-infra-encryption"
+          "control": "azure-postgres-single-server-infrastructure-encryption"
         },
         {
           "control": "azure-mysql-flexible-server-require-secure-transport"

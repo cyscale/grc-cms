@@ -1,0 +1,6 @@
+{
+  "name": "AWS accounts for manual data-classification review",
+  "slug": "aws-data-classification-manual-review",
+  "query": "{ connectors(where: { cloudProvider: { eq: \"aws\" } }) { ...AssetFragment } }",
+  "isManual": true
+}

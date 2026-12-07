@@ -1,0 +1,6 @@
+{
+  "name": "AWS VPCs for manual peering-route review",
+  "slug": "aws-vpc-peering-manual-review",
+  "query": "{ vpcs(where: { cloudProvider: { eq: \"aws\" } }) { ...AssetFragment } }",
+  "isManual": true
+}
